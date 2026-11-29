@@ -1,0 +1,68 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "variables" as *;
+
+// px -> rem (the base browser font size is 16px)
+@function rem($px) {
+    @return math.div($px, 16px) * 1rem;
+}
+
+// Spacing in steps of 8px: space(2) = 16px
+@function space($n) {
+    @return $space * $n;
+}
+
+// Value for aspect-ratio: ratio(210, 148) -> 210 / 148 (A5 landscape)
+@function ratio($w, $h) {
+    @return list.slash($w, $h);
+}
+
+// Turns a list of colors into "c1 0 18px, c2 18px 36px, ..." for a striped gradient
+@function stripes($colors, $width) {
+    $result: ();
+    @for $i from 1 through list.length($colors) {
+        $color: list.nth($colors, $i);
+        $result: list.append($result, $color ($width * ($i - 1)) ($width * $i), $separator: comma);
+    }
+    @return $result;
+}
+
+// Media query by breakpoint name: @include respond-to("tablet") { ... }
+@mixin respond-to($name) {
+    @media (max-width: map.get($breakpoints, $name)) {
+        @content;
+    }
+}
+
+// A printable sheet: paper color, rounded corners and shadow on screen
+@mixin sheet($ratio) {
+    position: relative;
+    width: 100%;
+    aspect-ratio: $ratio;
+    border-radius: $radius;
+    background-color: $color-paper;
+    color: $color-ink;
+    box-shadow: 0 space(2) space(6) rgba(0, 0, 0, 0.45);
+}
+
+@mixin button($bg, $hover) {
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+    min-height: 48px;
+    padding: 0 space(3);
+    border: 0;
+    border-radius: space(1);
+    background-color: $bg;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background-color: $hover;
+    }
+}

@@ -20,9 +20,14 @@
         </svg>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <ul class="main-nav__list">
+        <button class="main-nav__toggle" type="button" aria-controls="main-nav-list" aria-expanded="false">
+            <span class="main-nav__toggle-icon" aria-hidden="true">&#9776;</span>
+            <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="main-nav__list" id="main-nav-list">
             <li><a href="#catalog">Movies</a></li>
             <li><a href="#catalog">TV Shows</a></li>
+            <li><a href="pages/news.html">News</a></li>
             <li><a href="pages/survey.html">Survey</a></li>
             <li><a href="pages/contact.html">Contact us &rarr;</a></li>
             <li class="main-nav__item main-nav__item--has-submenu">
@@ -34,6 +39,8 @@
             </li>
         </ul>
     </nav>
+
+    <button class="sign-in-button" type="button" data-open-dialog="sign-in-dialog">Sign in</button>
 </header>
 
 <main>
@@ -152,16 +159,138 @@
     
     <section class="news" id="news" aria-labelledby="news-title">
         <h2 id="news-title">News</h2>
+        <p>
+            New releases, platform updates and our first Wachari Movie Night.
+            <a class="news__link" href="pages/news.html">Read all news &rarr;</a>
+        </p>
     </section>
-    
-    <section class="feedback" id="feedback" aria-labelledby="feedback-title">
-        <h2 id="feedback-title">Contact us</h2>
+
+    <section class="reviews" id="feedback" aria-labelledby="feedback-title">
+        <h2 id="feedback-title">What our users say</h2>
+
+        <div class="reviews__carousel">
+            <button class="reviews__control reviews__control--prev" type="button" aria-label="Previous review">&#8249;</button>
+
+            <ul class="reviews__track" tabindex="0" aria-label="User reviews">
+            <li class="review-card">
+                <blockquote class="review-card__text">
+                    <p>I finally stopped scrolling for an hour every evening. The recommendations really match what I like, and the catalog filter is fast.</p>
+                </blockquote>
+                <p class="review-card__author">
+                    <span class="review-card__avatar" aria-hidden="true">OK</span>
+                    <span>
+                        <strong class="review-card__name">Olena K.</strong>
+                        <span class="review-card__stars" role="img" aria-label="Rating: 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                    </span>
+                </p>
+            </li>
+            <li class="review-card">
+                <blockquote class="review-card__text">
+                    <p>Marking what I have already watched is the feature I use most. Would love to see more old TV shows in the catalog.</p>
+                </blockquote>
+                <p class="review-card__author">
+                    <span class="review-card__avatar" aria-hidden="true">AM</span>
+                    <span>
+                        <strong class="review-card__name">Andrii M.</strong>
+                        <span class="review-card__stars" role="img" aria-label="Rating: 4 out of 5">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+                    </span>
+                </p>
+            </li>
+            <li class="review-card">
+                <blockquote class="review-card__text">
+                    <p>Clean design and no clutter. The details page gives exactly the information I need before I start a movie.</p>
+                </blockquote>
+                <p class="review-card__author">
+                    <span class="review-card__avatar" aria-hidden="true">IS</span>
+                    <span>
+                        <strong class="review-card__name">Iryna S.</strong>
+                        <span class="review-card__stars" role="img" aria-label="Rating: 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                    </span>
+                </p>
+            </li>
+            <li class="review-card">
+                <blockquote class="review-card__text">
+                    <p>Found three series I had never heard of in the first week. The survey at the start was short and useful.</p>
+                </blockquote>
+                <p class="review-card__author">
+                    <span class="review-card__avatar" aria-hidden="true">TB</span>
+                    <span>
+                        <strong class="review-card__name">Taras B.</strong>
+                        <span class="review-card__stars" role="img" aria-label="Rating: 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                    </span>
+                </p>
+            </li>
+            <li class="review-card">
+                <blockquote class="review-card__text">
+                    <p>Works well on my phone too. Searching for a title and opening its page takes a couple of seconds.</p>
+                </blockquote>
+                <p class="review-card__author">
+                    <span class="review-card__avatar" aria-hidden="true">SP</span>
+                    <span>
+                        <strong class="review-card__name">Sofiia P.</strong>
+                        <span class="review-card__stars" role="img" aria-label="Rating: 4 out of 5">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+                    </span>
+                </p>
+            </li>
+            </ul>
+
+            <button class="reviews__control reviews__control--next" type="button" aria-label="Next review">&#8250;</button>
+        </div>
+
+        <p class="reviews__more">
+            Want to share your opinion? <a href="pages/contact.html">Write to us &rarr;</a>
+        </p>
     </section>
 </main>
 
 <footer class="site-footer">
     <p>&copy; 2026 Wachari. All rights reserved.</p>
 </footer>
+
+<dialog class="modal" id="sign-in-dialog" aria-labelledby="sign-in-title">
+    <div class="modal__content">
+        <button class="modal__close" type="button" data-close-dialog aria-label="Close">&times;</button>
+        <h2 class="modal__title" id="sign-in-title">Sign in</h2>
+
+        <form class="auth-form" action="#" method="post">
+            <p class="form-field">
+                <label for="modal-email">Email</label>
+                <input
+                        type="email"
+                        id="modal-email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"
+                        aria-describedby="modal-email-error"
+                        required>
+                <small class="form-hint form-hint--error" id="modal-email-error">Enter an email like name@example.com</small>
+            </p>
+
+            <p class="form-field">
+                <label for="modal-password">Password</label>
+                <input
+                        type="password"
+                        id="modal-password"
+                        name="password"
+                        placeholder="At least 8 characters"
+                        autocomplete="current-password"
+                        minlength="8"
+                        aria-describedby="modal-password-error"
+                        required>
+                <small class="form-hint form-hint--error" id="modal-password-error">The password must have at least 8 characters</small>
+            </p>
+
+            <p class="form-actions">
+                <button type="submit">Sign in</button>
+            </p>
+        </form>
+
+        <p class="auth__switch">
+            Don't have an account? <a href="pages/register.html">Sign up</a>
+        </p>
+    </div>
+</dialog>
 
 <a class="back-to-top" href="#main-nav" aria-label="Back to navigation">&uarr;</a>
 <svg class="svg-sprite">

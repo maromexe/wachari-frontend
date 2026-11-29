@@ -18,6 +18,7 @@
 
     --color-warning-500: #ffad49;
     --color-error: #ff6b6b;
+    --color-success: #4ade80;
     --color-white: #ffffff;
 
     /* Semantic colors: what each color is used for */
@@ -126,6 +127,13 @@ a {
 
 /* Base */
 
+/* Smooth scrolling for anchor links (#catalog, #main-nav), only if the user didn't turn off animations */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
 body {
     min-height: 100vh;
     font-family: var(--font-main);
@@ -220,6 +228,56 @@ main,
 
 .logo:hover {
     opacity: 0.8;
+}
+
+.logo:hover .logo__icon {
+    animation: logo-wiggle 0.6s ease;
+}
+
+/* Pushes the nav and the Sign in button to the right edge */
+.main-nav {
+    margin-left: auto;
+}
+
+/* Burger button: hidden on large screens, shown by the media query (max-width: 768px) */
+.main-nav__toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-grey-50);
+    font-size: var(--fs-h5);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.main-nav__toggle:hover {
+    border-color: var(--color-grey-500);
+    background-color: var(--color-surface-hover);
+}
+
+.sign-in-button {
+    min-height: 40px;
+    padding: 0 var(--space-24);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary-400);
+    color: var(--color-white);
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--ls-link);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.sign-in-button:hover {
+    background-color: var(--color-primary-300);
+}
+
+.sign-in-button:active {
+    transform: scale(0.96);
 }
 
 .main-nav__list {
@@ -323,13 +381,16 @@ main,
     box-shadow: var(--shadow-card);
     visibility: hidden;
     opacity: 0;
-    transition: opacity 0.2s ease, visibility 0.2s, background-color 0.2s ease;
+    transform: translateY(var(--space-16));
+    /* Smooth transition: the button fades in and slides up instead of appearing at once */
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, background-color 0.2s ease;
 }
 
 /* The class is added by jQuery (js/back-to-top.js) after scrolling */
 .back-to-top--visible {
     visibility: visible;
     opacity: 1;
+    transform: translateY(0);
 }
 
 .back-to-top:hover {
@@ -707,6 +768,40 @@ main,
     color: var(--color-error);
 }
 
+/* Validation without JavaScript (login, register, Sign in modal).
+   :placeholder-shown is true while the field is empty, so :not(:placeholder-shown)
+   means "the user has typed something". Empty fields are not marked red right away.
+   :invalid / :valid come from required, type="email", minlength and pattern in the HTML. */
+
+.form-hint--error {
+    display: none;
+    color: var(--color-error);
+}
+
+.auth-form input:not(:placeholder-shown):invalid {
+    border-color: var(--color-error);
+}
+
+.auth-form input:not(:placeholder-shown):valid {
+    border-color: var(--color-success);
+}
+
+/* ~ selects the error message that comes after the field in the same .form-field */
+.auth-form input:not(:placeholder-shown):invalid ~ .form-hint--error {
+    display: block;
+}
+
+/* While the error is shown, the normal hint is not needed */
+.auth-form input:not(:placeholder-shown):invalid ~ .form-hint:not(.form-hint--error) {
+    display: none;
+}
+
+/* :invalid on <form> is true while at least one field inside is invalid */
+.auth-form:invalid button[type="submit"] {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
 /* Groups of radio buttons and checkboxes */
 .form-group {
     margin: 0 0 var(--space-24);
@@ -796,6 +891,555 @@ main,
     padding-top: var(--space-48);
     padding-bottom: var(--space-48);
     border-top: 1px solid var(--color-border);
+}
+
+/* Sections on the home page */
+
+/* Space between the page content and the footer on every page */
+main {
+    padding-bottom: var(--space-80);
+}
+
+.catalog,
+.news,
+.reviews {
+    margin-top: var(--space-80);
+}
+
+.hero {
+    padding-top: var(--space-48);
+}
+
+.news p {
+    max-width: 588px;
+    margin-top: var(--space-16);
+}
+
+.news__link,
+.reviews__more a {
+    color: var(--color-primary-300);
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.news__link:hover,
+.reviews__more a:hover {
+    color: var(--color-primary-200);
+}
+
+/* Reviews carousel */
+
+.reviews__carousel {
+    position: relative;
+    margin-top: var(--space-32);
+}
+
+/* One row of cards; the visible part is 3 cards (2 and 1 on smaller screens).
+   scroll-snap makes the track stop exactly at the start of a card after scrolling. */
+.reviews__track {
+    --cards-per-view: 3;
+
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--cards-per-view) - 1) * var(--grid-gap)) / var(--cards-per-view));
+    gap: var(--grid-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-radius: var(--radius-md);
+}
+
+.reviews__track::-webkit-scrollbar {
+    display: none;
+}
+
+.review-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-24);
+    padding: var(--space-24);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    scroll-snap-align: start;
+}
+
+.review-card__text {
+    margin: 0;
+    color: var(--color-grey-100);
+}
+
+/* Big quotation mark before the text */
+.review-card__text::before {
+    content: "\201C";
+    display: block;
+    height: var(--space-32);
+    font-size: var(--fs-h2);
+    line-height: 1;
+    color: var(--color-primary-400);
+}
+
+.review-card__author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+}
+
+.review-card__avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary-400), #4bb7fd);
+    color: var(--color-white);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.review-card__name {
+    display: block;
+    color: var(--color-grey-50);
+}
+
+.review-card__stars {
+    color: var(--color-warning-500);
+    letter-spacing: 2px;
+}
+
+.reviews__control {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0 0 4px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background-color: var(--color-grey-800);
+    color: var(--color-grey-50);
+    font-size: var(--fs-h4);
+    line-height: 1;
+    box-shadow: var(--shadow-card);
+    transform: translateY(-50%);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.reviews__control:hover {
+    background-color: var(--color-primary-400);
+}
+
+.reviews__control:active {
+    transform: translateY(-50%) scale(0.92);
+}
+
+.reviews__control--prev {
+    left: calc(var(--space-24) * -1);
+}
+
+.reviews__control--next {
+    right: calc(var(--space-24) * -1);
+}
+
+.reviews__more {
+    margin-top: var(--space-24);
+}
+
+/* Modal (Sign in) */
+
+/* <dialog> is hidden by the browser until showModal(); [open] is added when it is shown */
+.modal {
+    width: min(100% - 2 * var(--space-16), 440px);
+    max-height: calc(100% - 2 * var(--space-16));
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-grey-800);
+    color: var(--color-text);
+    box-shadow: var(--shadow-card);
+}
+
+.modal[open] {
+    animation: modal-in 0.25s ease;
+}
+
+.modal::backdrop {
+    background-color: rgba(8, 11, 20, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+.modal[open]::backdrop {
+    animation: fade-in 0.25s ease;
+}
+
+.modal__content {
+    position: relative;
+    padding: var(--space-40) var(--space-32) var(--space-32);
+}
+
+.modal__title {
+    margin-bottom: var(--space-24);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+}
+
+.modal__close {
+    position: absolute;
+    top: var(--space-12);
+    right: var(--space-12);
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--color-grey-300);
+    font-size: var(--fs-h4);
+    line-height: 1;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal__close:hover {
+    background-color: var(--color-surface-hover);
+    color: var(--color-grey-50);
+}
+
+.modal .form-actions {
+    margin-top: var(--space-8);
+}
+
+.modal .form-actions button {
+    width: 100%;
+}
+
+/* Page layouts */
+
+.auth {
+    display: grid;
+    align-items: center;
+    gap: var(--space-40);
+}
+
+.movie-details__body {
+    display: grid;
+    gap: var(--space-32);
+    margin-top: var(--space-32);
+}
+
+.movie-details__poster {
+    max-width: 320px;
+}
+
+.movie-details__info > * + * {
+    margin-top: var(--space-24);
+}
+
+/* Animations */
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-24));
+    }
+}
+
+@keyframes modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-16)) scale(0.96);
+    }
+}
+
+@keyframes logo-wiggle {
+    25% {
+        transform: rotate(-12deg);
+    }
+    75% {
+        transform: rotate(12deg);
+    }
+}
+
+/* Hero text appears from bottom to top, one element after another */
+.hero > * {
+    animation: fade-in-up 0.6s ease both;
+}
+
+.hero > :nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.hero > :nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* Cards appear one by one. Knockout hides cards with display: none,
+   so when the filter shows them again, the animation runs again. */
+.card-list > li {
+    animation: fade-in-up 0.5s ease both;
+}
+
+.card-list > li:nth-child(2) { animation-delay: 0.05s; }
+.card-list > li:nth-child(3) { animation-delay: 0.1s; }
+.card-list > li:nth-child(4) { animation-delay: 0.15s; }
+.card-list > li:nth-child(5) { animation-delay: 0.2s; }
+.card-list > li:nth-child(6) { animation-delay: 0.25s; }
+.card-list > li:nth-child(7) { animation-delay: 0.3s; }
+.card-list > li:nth-child(8) { animation-delay: 0.35s; }
+
+.auth,
+.movie-details,
+.survey,
+.contact {
+    animation: fade-in-up 0.5s ease both;
+}
+
+/* Responsive design (mobile-first additions first, then max-width breakpoints) */
+
+/* Tablets and up: poster next to the text on the details page */
+@media (min-width: 769px) {
+    .movie-details__body {
+        grid-template-columns: 320px 1fr;
+        align-items: start;
+    }
+}
+
+/* Large screens: illustration and the form side by side (Figma Login) */
+@media (min-width: 1025px) {
+    .auth {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Small laptops and tablets in landscape */
+@media (max-width: 1024px) {
+    :root {
+        --fs-h1: 3rem;
+        --fs-h2: 2.5rem;
+        --page-padding: 32px;
+    }
+
+    .main-nav__list {
+        gap: var(--space-24);
+    }
+
+    .card-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .reviews__track {
+        --cards-per-view: 2;
+    }
+
+    .auth__illustration {
+        display: none;
+    }
+}
+
+/* Tablets in portrait and phones */
+@media (max-width: 768px) {
+    :root {
+        --fs-h1: 2.5rem;
+        --fs-h2: 2rem;
+        --fs-h3: 1.75rem;
+        --fs-h4: 1.25rem;
+        --fs-body-lg: 1.125rem;
+        --page-padding: 16px;
+        --space-80: 56px;
+    }
+
+    /* Reference point for the dropdown nav panel */
+    .site-header {
+        position: relative;
+        padding-top: var(--space-16);
+        padding-bottom: var(--space-16);
+    }
+
+    .main-nav__toggle {
+        display: flex;
+    }
+
+    /* Nav list becomes a panel under the header, hidden until the burger is pressed */
+    .main-nav__list {
+        position: absolute;
+        top: 100%;
+        left: var(--page-padding);
+        right: var(--page-padding);
+        z-index: 30;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: var(--space-4);
+        padding: var(--space-8);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background-color: var(--color-grey-800);
+        box-shadow: var(--shadow-card);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(calc(var(--space-8) * -1));
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    }
+
+    /* The class is added by js/nav-toggle.js */
+    .main-nav--open .main-nav__list {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .main-nav__list a {
+        display: block;
+        padding: var(--space-12) var(--space-16);
+        border-radius: var(--radius-sm);
+    }
+
+    .main-nav__list a:hover {
+        background-color: var(--color-surface-hover);
+    }
+
+    /* In the panel the submenu is always open, as a nested list.
+       .main-nav__list is added for specificity: ul[class] in the reset also sets padding */
+    .main-nav__list .main-nav__submenu {
+        position: static;
+        min-width: 0;
+        padding: 0 0 0 var(--space-16);
+        border: 0;
+        background-color: transparent;
+        box-shadow: none;
+        visibility: inherit;
+        opacity: 1;
+        transform: none;
+    }
+
+    .main-nav__arrow {
+        display: none;
+    }
+
+    .main-nav__submenu a {
+        font-weight: var(--fw-regular);
+    }
+
+    /* Sign in does not move with the page on small screens */
+    .sign-in-button {
+        position: fixed;
+        right: var(--space-16);
+        bottom: var(--space-16);
+        z-index: 20;
+        min-height: 48px;
+        border-radius: 24px;
+        box-shadow: var(--shadow-card);
+    }
+
+    .back-to-top {
+        bottom: var(--space-16);
+        left: var(--space-16);
+    }
+
+    .hero {
+        padding-top: var(--space-24);
+    }
+
+    .search {
+        max-width: none;
+    }
+
+    .card-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-32) var(--space-16);
+    }
+
+    .reviews__track {
+        --cards-per-view: 1;
+    }
+
+    /* Buttons go under the track, so they don't cover the card text */
+    .reviews__carousel {
+        padding-bottom: 60px;
+    }
+
+    .reviews__control {
+        top: auto;
+        bottom: 0;
+        transform: none;
+    }
+
+    .reviews__control:active {
+        transform: scale(0.92);
+    }
+
+    .reviews__control--prev {
+        left: calc(50% - 52px);
+    }
+
+    .reviews__control--next {
+        right: calc(50% - 52px);
+    }
+
+    .movie-details__poster {
+        max-width: 240px;
+    }
+
+    /* Space at the bottom so the fixed buttons don't cover the footer text */
+    .site-footer {
+        padding-bottom: 96px;
+    }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+    :root {
+        --fs-h1: 2rem;
+        --fs-h2: 1.75rem;
+        --fs-h3: 1.5rem;
+    }
+
+    .filter-tabs {
+        display: grid;
+        width: 100%;
+    }
+
+    .filter-tabs__button {
+        padding: var(--space-8);
+    }
+
+    .form-actions button {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .form-group label {
+        display: inline-block;
+        margin-bottom: var(--space-8);
+    }
+
+    .modal__content {
+        padding: var(--space-40) var(--space-16) var(--space-24);
+    }
+}
+
+/* If the user turned off animations in the system settings */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 /* Utilities (keep at the end of the file) */

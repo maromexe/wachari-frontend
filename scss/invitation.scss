@@ -1,0 +1,303 @@
+// Styles for pages/invitation.html. Compiled to css/invitation.css:
+//   npm run sass        (one time)
+//   npm run sass:watch  (recompile on every save)
+
+@use "variables" as *;
+@use "mixins" as *;
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: $font-main;
+    color: $color-text;
+    background-color: $color-bg;
+}
+
+// Top bar with the "back" link and the Print button
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: space(2);
+    max-width: 960px;
+    margin: 0 auto;
+    padding: space(3);
+
+    &__back {
+        color: $color-accent-light;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+            color: $color-heading;
+        }
+    }
+
+    &__print {
+        @include button($color-accent, $color-accent-light);
+    }
+}
+
+.sheets {
+    display: grid;
+    gap: space(6);
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 space(3) space(10);
+}
+
+.sheet-title {
+    margin: 0 0 space(2);
+    color: $color-heading;
+    font-size: rem(20px);
+}
+
+// Invitation card
+
+.invitation {
+    @include sheet(ratio(210, 148));
+    display: grid;
+    place-items: center;
+    padding: space(6);
+    overflow: hidden;
+    text-align: center;
+
+    // Thin double frame inside the card
+    &::before {
+        content: "";
+        position: absolute;
+        inset: space(2);
+        border: 3px double rgba($color-accent, 0.5);
+        border-radius: $radius - 4px;
+        pointer-events: none;
+    }
+
+    &__label {
+        margin: 0;
+        color: $color-accent;
+        font-size: rem(13px);
+        font-weight: 600;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+    }
+
+    &__title {
+        margin: space(2) 0 space(1);
+        font-family: $font-display;
+        font-size: rem(48px);
+        line-height: 1.1;
+        color: $color-ink;
+    }
+
+    &__film {
+        margin: 0;
+        font-size: rem(20px);
+
+        em {
+            color: $color-accent;
+            font-style: normal;
+            font-weight: 700;
+        }
+    }
+
+    &__details {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: space(3) space(6);
+        margin: space(4) 0 0;
+        padding: space(3) 0;
+        border-top: 1px solid rgba($color-ink, 0.15);
+        border-bottom: 1px solid rgba($color-ink, 0.15);
+    }
+
+    &__detail {
+        dt {
+            font-size: rem(12px);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba($color-ink, 0.6);
+        }
+
+        dd {
+            margin: space(0.5) 0 0;
+            font-weight: 600;
+        }
+    }
+
+    &__note {
+        margin: space(3) 0 0;
+        font-size: rem(14px);
+        color: rgba($color-ink, 0.7);
+
+        a {
+            color: $color-accent;
+        }
+    }
+
+    @include respond-to("tablet") {
+        aspect-ratio: auto;
+        padding: space(6) space(3);
+
+        &__title {
+            font-size: rem(34px);
+        }
+    }
+}
+
+// Envelope (front side, DL format 220 x 110 mm)
+
+.envelope {
+    @include sheet(ratio(220, 110));
+    padding: space(4) space(5);
+    overflow: hidden;
+
+    // Airmail stripes around the edge: the stripes are the background of the envelope,
+    // and ::before covers everything except a 10px frame with the paper color.
+    // The list of stripe colors comes from _variables.scss
+    background: repeating-linear-gradient(-45deg, stripes($stripe-colors, 18px));
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 10px;
+        border-radius: $radius - 6px;
+        background-color: $color-paper;
+        pointer-events: none;
+    }
+
+    // Closed flap shown as a light triangle at the top
+    &__flap {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        height: 45%;
+        background: linear-gradient(rgba($color-ink, 0.06), rgba($color-ink, 0));
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    &__from {
+        position: relative;
+        margin: 0;
+        font-size: rem(13px);
+        line-height: 1.5;
+
+        strong {
+            display: block;
+            color: $color-accent;
+        }
+    }
+
+    &__stamp {
+        position: absolute;
+        top: space(4);
+        right: space(5);
+        display: grid;
+        place-items: center;
+        width: 84px;
+        height: 100px;
+        border: 3px dotted $color-paper;
+        outline: 2px solid $color-accent;
+        background-color: $color-accent;
+        color: #fff;
+        font-family: $font-display;
+        font-size: rem(30px);
+        font-weight: 700;
+        transform: rotate(4deg);
+    }
+
+    &__to {
+        position: absolute;
+        right: 12%;
+        bottom: 18%;
+        width: 46%;
+        margin: 0;
+        font-size: rem(14px);
+
+        span {
+            display: block;
+            height: space(5);
+            border-bottom: 1px solid rgba($color-ink, 0.35);
+        }
+    }
+
+    @include respond-to("tablet") {
+        aspect-ratio: auto;
+        min-height: 320px;
+        padding: space(3);
+
+        &__stamp {
+            top: space(3);
+            right: space(3);
+            width: 64px;
+            height: 76px;
+            font-size: rem(22px);
+        }
+
+        &__to {
+            position: relative;
+            right: auto;
+            bottom: auto;
+            width: 100%;
+            margin-top: space(6);
+        }
+    }
+}
+
+// Print: only the two sheets, each on its own page, without dark background
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    body {
+        background: none;
+    }
+
+    .toolbar,
+    .sheet-title {
+        display: none;
+    }
+
+    .sheets {
+        display: block;
+        max-width: none;
+        padding: 0;
+    }
+
+    .invitation,
+    .envelope {
+        box-shadow: none;
+        border: 1px solid rgba($color-ink, 0.2);
+        break-inside: avoid;
+        // Keep background colors and gradients in print
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .sheet:first-child {
+        break-after: page;
+    }
+
+    .invitation {
+        height: 180mm;
+        aspect-ratio: auto;
+    }
+
+    .envelope {
+        width: 220mm;
+        height: 110mm;
+        aspect-ratio: auto;
+        margin: 0 auto;
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "wachari-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wachari frontend (university web-layout labs)",
+  "scripts": {
+    "sass": "sass scss/invitation.scss css/invitation.css --no-source-map",
+    "sass:watch": "sass --watch scss/invitation.scss:css/invitation.css --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}
