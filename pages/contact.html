@@ -21,9 +21,14 @@
     </a>
 
     <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <ul class="main-nav__list">
+        <button class="main-nav__toggle" type="button" aria-controls="main-nav-list" aria-expanded="false">
+            <span class="main-nav__toggle-icon" aria-hidden="true">&#9776;</span>
+            <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="main-nav__list" id="main-nav-list">
             <li><a href="../index.html#catalog">Movies</a></li>
             <li><a href="../index.html#catalog">TV Shows</a></li>
+            <li><a href="news.html">News</a></li>
             <li><a href="survey.html">Survey</a></li>
             <li><a href="contact.html" aria-current="page">Contact us &rarr;</a></li>
             <li class="main-nav__item main-nav__item--has-submenu">
@@ -35,6 +40,8 @@
             </li>
         </ul>
     </nav>
+
+    <button class="sign-in-button" type="button" data-open-dialog="sign-in-dialog">Sign in</button>
 </header>
 
 <main>
@@ -94,6 +101,51 @@
 <footer class="site-footer">
     <p>&copy; 2026 Wachari. All rights reserved.</p>
 </footer>
+
+<dialog class="modal" id="sign-in-dialog" aria-labelledby="sign-in-title">
+    <div class="modal__content">
+        <button class="modal__close" type="button" data-close-dialog aria-label="Close">&times;</button>
+        <h2 class="modal__title" id="sign-in-title">Sign in</h2>
+
+        <form class="auth-form" action="#" method="post">
+            <p class="form-field">
+                <label for="modal-email">Email</label>
+                <input
+                        type="email"
+                        id="modal-email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"
+                        aria-describedby="modal-email-error"
+                        required>
+                <small class="form-hint form-hint--error" id="modal-email-error">Enter an email like name@example.com</small>
+            </p>
+
+            <p class="form-field">
+                <label for="modal-password">Password</label>
+                <input
+                        type="password"
+                        id="modal-password"
+                        name="password"
+                        placeholder="At least 8 characters"
+                        autocomplete="current-password"
+                        minlength="8"
+                        aria-describedby="modal-password-error"
+                        required>
+                <small class="form-hint form-hint--error" id="modal-password-error">The password must have at least 8 characters</small>
+            </p>
+
+            <p class="form-actions">
+                <button type="submit">Sign in</button>
+            </p>
+        </form>
+
+        <p class="auth__switch">
+            Don't have an account? <a href="register.html">Sign up</a>
+        </p>
+    </div>
+</dialog>
 
 <a class="back-to-top" href="#main-nav" aria-label="Back to navigation">&uarr;</a>
 </body>

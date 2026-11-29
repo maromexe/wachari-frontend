@@ -8,3 +8,5 @@
 # Archives for Moodle
 *.zip
 *.rar
+# Node / Sass
+node_modules/

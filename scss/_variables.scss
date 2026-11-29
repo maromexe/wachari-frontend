@@ -1,0 +1,27 @@
+// Design tokens for the Sass pages (same values as :root in css/style.css)
+
+$color-bg: #121829;
+$color-surface: #20283e;
+$color-text: #8e95a9;
+$color-heading: #ebeef5;
+$color-accent: #7b6ef6;
+$color-accent-light: #9c92f8;
+$color-blue: #4bb7fd;
+$color-warning: #ffad49;
+$color-paper: #fbf9f4;
+$color-ink: #1b2033;
+
+$font-main: "Poppins", Arial, sans-serif;
+$font-display: "Playfair Display", Georgia, serif;
+
+$radius: 12px;
+$space: 8px;
+
+// Breakpoints for the respond-to mixin
+$breakpoints: (
+    "phone": 480px,
+    "tablet": 768px,
+);
+
+// Gradient stripes on the envelope border (airmail style)
+$stripe-colors: $color-accent, $color-paper, $color-blue, $color-paper;

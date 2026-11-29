@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Wachari news — new releases, platform updates and events.">
+    <title>Wachari — News</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <!-- Bootstrap 5.3 CSS from the "Get started" page (getbootstrap.com) -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+          crossorigin="anonymous">
+    <!-- Our overrides go after Bootstrap so they win -->
+    <link rel="stylesheet" href="../css/news.css">
+</head>
+<body>
+
+<!-- Navbar component: on screens below lg the links collapse into the burger button -->
+<nav class="navbar navbar-expand-lg border-bottom sticky-top bg-body-tertiary" aria-label="Main navigation">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="../index.html">
+            <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M9.25621 15.7628L26.7802 4.768C30.097 2.6872 34.4002 5.0796 34.4002 9.0052V30.9948C34.4002 34.92 30.097 37.3128 26.7802 35.232L9.25621 24.2372C6.1366 22.2796 6.1366 17.7204 9.25621 15.7628Z" fill="#4BB7FD"/>
+                <path d="M30.7441 15.7628L13.2201 4.768C9.9033 2.6872 5.6001 5.0796 5.6001 9.0052V30.9948C5.6001 34.92 9.9033 37.3128 13.2201 35.232L30.7441 24.2372C33.8637 22.2796 33.8637 17.7204 30.7441 15.7628Z" fill="#7B6EF6"/>
+            </svg>
+            Wachari
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#news-nav"
+                aria-controls="news-nav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="news-nav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="../index.html#catalog">Movies</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html#catalog">TV Shows</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="news.html">News</a></li>
+                <li class="nav-item"><a class="nav-link" href="survey.html">Survey</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact us</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Login</a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="login.html">Log in</a></li>
+                        <li><a class="dropdown-item" href="register.html">Sign up</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5">
+    <!-- Hero block: Bootstrap utilities for spacing, rounded corners and background -->
+    <section class="p-4 p-md-5 mb-5 rounded-4 news-hero" aria-labelledby="news-title">
+        <div class="col-lg-8 px-0">
+            <span class="badge text-bg-primary mb-3">Updated weekly</span>
+            <h1 id="news-title" class="display-5 fw-semibold">Wachari news</h1>
+            <p class="lead my-3">
+                New releases, updates to the platform and events for our community.
+                Everything that changed on Wachari in one place.
+            </p>
+            <a class="btn btn-primary btn-lg" href="invitation.html">Get an invitation to Movie Night</a>
+        </div>
+    </section>
+
+    <div class="row g-5">
+        <!-- Cards grid: 1 column on phones, 2 on tablets -->
+        <section class="col-lg-8" aria-labelledby="latest-title">
+            <h2 id="latest-title" class="h3 mb-4">Latest</h2>
+
+            <div class="row row-cols-1 row-cols-md-2 g-4">
+                <div class="col">
+                    <article class="card h-100">
+                        <img src="../assets/images/banners/pulp-fiction.jpg" class="card-img-top news-card__img" alt="Scene from Pulp Fiction">
+                        <div class="card-body">
+                            <span class="badge text-bg-warning mb-2">Event</span>
+                            <h3 class="card-title h5">Wachari Movie Night: Pulp Fiction</h3>
+                            <p class="card-text text-body-secondary">
+                                Our first offline screening for the community. Popcorn,
+                                a short talk about the film and a quiz after the movie.
+                            </p>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between align-items-center">
+                            <small class="text-body-secondary"><time datetime="2026-11-25">Nov 25, 2026</time></small>
+                            <a href="invitation.html" class="btn btn-sm btn-outline-primary">Invitation</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="card h-100">
+                        <img src="../assets/images/posters/hail-mary.jpg" class="card-img-top news-card__img" alt="Poster of Project Hail Mary">
+                        <div class="card-body">
+                            <span class="badge text-bg-info mb-2">Release</span>
+                            <h3 class="card-title h5">Project Hail Mary is in the catalog</h3>
+                            <p class="card-text text-body-secondary">
+                                The adaptation of Andy Weir's novel is now available
+                                in the catalog with full details and rating.
+                            </p>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between align-items-center">
+                            <small class="text-body-secondary"><time datetime="2026-11-18">Nov 18, 2026</time></small>
+                            <a href="../index.html#catalog" class="btn btn-sm btn-outline-primary">Open catalog</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <span class="badge text-bg-success mb-2">Update</span>
+                            <h3 class="card-title h5">Wachari on your phone</h3>
+                            <p class="card-text text-body-secondary">
+                                The site now adapts to small screens: a compact menu,
+                                a fixed Sign in button and swipeable reviews.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="text-body-secondary"><time datetime="2026-11-10">Nov 10, 2026</time></small>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <span class="badge text-bg-success mb-2">Update</span>
+                            <h3 class="card-title h5">Filter by Movies and TV Shows</h3>
+                            <p class="card-text text-body-secondary">
+                                The catalog got tabs to show only movies or only
+                                TV shows, with a counter of the found titles.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="text-body-secondary"><time datetime="2026-10-28">Oct 28, 2026</time></small>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <nav class="mt-5" aria-label="News pages">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled"><span class="page-link">Previous</span></li>
+                    <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                </ul>
+            </nav>
+        </section>
+
+        <!-- Sidebar -->
+        <aside class="col-lg-4">
+            <section class="mb-5" aria-labelledby="soon-title">
+                <h2 id="soon-title" class="h4 mb-3">Coming soon</h2>
+                <ul class="list-group">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Nosferatu (re-release)
+                        <span class="badge text-bg-primary rounded-pill">Dec 5</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        The Office: all seasons
+                        <span class="badge text-bg-primary rounded-pill">Dec 12</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        BoJack Horseman: extras
+                        <span class="badge text-bg-primary rounded-pill">Dec 20</span>
+                    </li>
+                </ul>
+            </section>
+
+            <section aria-labelledby="faq-title">
+                <h2 id="faq-title" class="h4 mb-3">FAQ</h2>
+                <!-- Accordion component: only one answer is open at a time -->
+                <div class="accordion" id="faq">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq-1" aria-expanded="true" aria-controls="faq-1">
+                                Is Wachari free?
+                            </button>
+                        </h3>
+                        <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+                            <div class="accordion-body">
+                                Yes. You can browse the catalog and get recommendations for free.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq-2" aria-expanded="false" aria-controls="faq-2">
+                                Can I watch movies here?
+                            </button>
+                        </h3>
+                        <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faq">
+                            <div class="accordion-body">
+                                No, Wachari helps you choose what to watch and keeps track of what you have seen.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq-3" aria-expanded="false" aria-controls="faq-3">
+                                How do recommendations work?
+                            </button>
+                        </h3>
+                        <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faq">
+                            <div class="accordion-body">
+                                They are based on your survey answers and on the titles you mark as watched.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </aside>
+    </div>
+</main>
+
+<footer class="border-top py-4">
+    <div class="container small text-body-secondary">
+        &copy; 2026 Wachari. All rights reserved.
+    </div>
+</footer>
+
+<!-- Bootstrap JS bundle (includes Popper): needed for the navbar collapse, dropdown and accordion -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Invitation to Wachari Movie Night — Pulp Fiction screening.">
+    <title>Wachari — Movie Night invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600;700&display=swap">
+    <!-- Compiled from scss/invitation.scss (npm run sass) -->
+    <link rel="stylesheet" href="../css/invitation.css">
+</head>
+<body>
+
+<header class="toolbar">
+    <a class="toolbar__back" href="news.html">&larr; Back to news</a>
+    <button class="toolbar__print" type="button" onclick="window.print()">
+        <span aria-hidden="true">&#128424;</span> Print invitation
+    </button>
+</header>
+
+<main class="sheets">
+    <section class="sheet" aria-labelledby="invitation-heading">
+        <h2 class="sheet-title" id="invitation-heading">Invitation</h2>
+
+        <article class="invitation">
+            <div>
+                <p class="invitation__label">You are invited</p>
+                <h1 class="invitation__title">Wachari Movie Night</h1>
+                <p class="invitation__film">A screening of <em>Pulp Fiction</em> (1994)</p>
+
+                <dl class="invitation__details">
+                    <div class="invitation__detail">
+                        <dt>Date</dt>
+                        <dd><time datetime="2026-12-12">Saturday, December 12</time></dd>
+                    </div>
+                    <div class="invitation__detail">
+                        <dt>Time</dt>
+                        <dd><time datetime="19:00">19:00</time></dd>
+                    </div>
+                    <div class="invitation__detail">
+                        <dt>Place</dt>
+                        <dd>Wachari Screening Room, Chernivtsi</dd>
+                    </div>
+                </dl>
+
+                <p class="invitation__note">
+                    Popcorn and a short film quiz after the screening.<br>
+                    Please confirm by December 8:
+                    <a href="mailto:hello@wachari.example">hello@wachari.example</a>
+                </p>
+            </div>
+        </article>
+    </section>
+
+    <section class="sheet" aria-labelledby="envelope-heading">
+        <h2 class="sheet-title" id="envelope-heading">Envelope</h2>
+
+        <div class="envelope">
+            <span class="envelope__flap" aria-hidden="true"></span>
+
+            <p class="envelope__from">
+                <strong>Wachari</strong>
+                Movie recommendation platform<br>
+                Chernivtsi, Ukraine
+            </p>
+
+            <span class="envelope__stamp" aria-hidden="true">W</span>
+
+            <p class="envelope__to">
+                To:
+                <span></span>
+                <span></span>
+                <span></span>
+            </p>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

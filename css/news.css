@@ -1,0 +1,60 @@
+/* Overrides for the Bootstrap page (pages/news.html).
+   Bootstrap reads its colors and fonts from --bs-* variables,
+   so changing them recolors all components at once. */
+
+[data-bs-theme="dark"] {
+    --bs-body-font-family: "Poppins", Arial, sans-serif;
+    --bs-body-bg: #121829;
+    --bs-body-color: #c3c8d4;
+    --bs-secondary-color: #8e95a9;
+    --bs-tertiary-bg: #20283e;
+    --bs-border-color: rgba(255, 255, 255, 0.10);
+    --bs-emphasis-color: #ebeef5;
+    --bs-link-color-rgb: 156, 146, 248;
+    --bs-link-hover-color-rgb: 190, 183, 251;
+    --bs-primary: #7b6ef6;
+    --bs-primary-rgb: 123, 110, 246;
+}
+
+/* Buttons and pagination have their own variables */
+.btn-primary {
+    --bs-btn-bg: #7b6ef6;
+    --bs-btn-border-color: #7b6ef6;
+    --bs-btn-hover-bg: #9c92f8;
+    --bs-btn-hover-border-color: #9c92f8;
+    --bs-btn-active-bg: #6a5de0;
+    --bs-btn-active-border-color: #6a5de0;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #9c92f8;
+    --bs-btn-border-color: #7b6ef6;
+    --bs-btn-hover-bg: #7b6ef6;
+    --bs-btn-hover-border-color: #7b6ef6;
+    --bs-btn-active-bg: #6a5de0;
+}
+
+.pagination {
+    --bs-pagination-active-bg: #7b6ef6;
+    --bs-pagination-active-border-color: #7b6ef6;
+}
+
+.card,
+.list-group,
+.accordion {
+    --bs-card-bg: rgba(255, 255, 255, 0.04);
+    --bs-list-group-bg: rgba(255, 255, 255, 0.04);
+    --bs-accordion-bg: rgba(255, 255, 255, 0.04);
+}
+
+.news-hero {
+    background:
+        radial-gradient(500px 300px at 15% 20%, rgba(12, 66, 101, 0.85), transparent 70%),
+        radial-gradient(500px 300px at 85% 80%, rgba(73, 44, 102, 0.75), transparent 70%),
+        #20283e;
+}
+
+.news-card__img {
+    height: 200px;
+    object-fit: cover;
+}

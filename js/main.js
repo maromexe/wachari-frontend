@@ -6,15 +6,19 @@ requirejs.config({
 });
 
 // On every page
-require(["back-to-top"]);
+require(["back-to-top", "nav-toggle", "sign-in-modal"]);
 
 if (document.querySelector(".auth-form")) {
     require(["auth-validation"]);
 }
 
-// Only the home page has the catalog
+// Only the home page has the catalog and the reviews
 if (document.getElementById("catalog")) {
     require(["knockout", "catalog-filter"], function (ko, CatalogFilterViewModel) {
         ko.applyBindings(new CatalogFilterViewModel(), document.getElementById("catalog"));
     });
+}
+
+if (document.querySelector(".reviews__carousel")) {
+    require(["reviews-carousel"]);
 }
